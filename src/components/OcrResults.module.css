@@ -1,0 +1,200 @@
+.container {
+    animation: fadeIn 0.3s ease;
+}
+
+.title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #e2e8f0;
+    margin: 0 0 16px;
+}
+
+/* タブ */
+.tabContainer {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.tabButton {
+    padding: 6px 16px;
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 8px;
+    background: rgba(30, 41, 59, 0.6);
+    cursor: pointer;
+    font-size: 0.8rem;
+    color: #94a3b8;
+    transition: all 0.2s;
+}
+
+.tabButton:hover:not(:disabled) {
+    background: rgba(139, 92, 246, 0.15);
+    border-color: rgba(139, 92, 246, 0.4);
+}
+
+.tabButton:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.activeTab {
+    background: rgba(139, 92, 246, 0.25);
+    color: #a78bfa;
+    border-color: rgba(139, 92, 246, 0.5);
+}
+
+/* 画像オーバーレイ */
+.imageOverlayWrapper {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(148, 163, 184, 0.15);
+    margin-bottom: 16px;
+    background: rgba(15, 23, 42, 0.6);
+}
+
+.imageOverlay {
+    position: relative;
+    width: 100%;
+}
+
+.overlayImage {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.overlaySvg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.bboxGroup {
+
+    cursor: pointer;
+}
+
+.bboxRect {
+    fill: rgba(139, 92, 246, 0.15);
+    stroke: rgba(139, 92, 246, 0.8);
+    stroke-width: 2;
+    transition: all 0.2s;
+}
+
+.bboxGroup:hover .bboxRect {
+    fill: rgba(239, 68, 68, 0.2);
+    stroke: rgba(239, 68, 68, 1);
+}
+
+.bboxGroup:hover .bboxLabel {
+    fill: #f87171;
+}
+
+
+.bboxLabel {
+    fill: #a78bfa;
+    font-weight: bold;
+    font-family: monospace;
+}
+
+/* テーブル */
+.tableWrapper {
+    max-height: 320px;
+    overflow-y: auto;
+    border-radius: 10px;
+    border: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+}
+
+.table thead {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+.table th {
+    background: rgba(30, 41, 59, 0.95);
+    color: #94a3b8;
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 500;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+}
+
+.table td {
+    padding: 8px 14px;
+    color: #cbd5e1;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.06);
+}
+
+.table tr:hover td {
+    background: rgba(139, 92, 246, 0.05);
+}
+
+.indexCell {
+    color: #64748b;
+    font-size: 0.75rem;
+    width: 40px;
+}
+
+.textCell {
+    font-weight: 500;
+    color: #e2e8f0;
+    font-family: var(--font-geist-mono), monospace;
+}
+
+.posCell {
+    color: #64748b;
+    font-family: var(--font-geist-mono), monospace;
+    font-size: 0.75rem;
+}
+
+.confidenceRow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.confidence {
+    padding: 2px 8px;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.high {
+    background: rgba(34, 197, 94, 0.15);
+    color: #4ade80;
+}
+
+.mid {
+    background: rgba(234, 179, 8, 0.15);
+    color: #facc15;
+}
+
+.low {
+    background: rgba(239, 68, 68, 0.15);
+    color: #f87171;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
